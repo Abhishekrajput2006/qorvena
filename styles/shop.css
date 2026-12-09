@@ -245,3 +245,28 @@ body.qvh-open .qvh-menu{transform:none;visibility:visible;transition:transform .
 .qv-cta .qv-btn{background:#d9b877;border-color:#d9b877;color:#13204a;padding:15px 26px}.qv-cta .qv-btn:hover{background:#fff;border-color:#fff}
 .qv-cta .qv-btn-ghost{background:transparent;color:#fff;border-color:#ffffff66}.qv-cta .qv-btn-ghost:hover{background:#fff;color:#13204a}
 .qv-cta-points{display:flex;gap:10px 28px;justify-content:center;flex-wrap:wrap;margin-top:30px;font-size:13px;color:#b9c1d6}
+
+/* ===== Hanging rail: bigger products (desktop + mobile) ===== */
+/* --rail-w = item ki width, --rail-h = image ki height (width ka %) -> inhe badal ke size adjust karo */
+ul[data-tsd-source*="HangingRail"]{--rail-w:12rem;--rail-h:82%;gap:10px}
+ul[data-tsd-source*="HangingRail"]>li{width:var(--rail-w)}
+ul[data-tsd-source*="HangingRail"]>li img{aspect-ratio:auto;height:auto;width:100%;max-width:none;transform:none;
+  /* height = width ka 82% => pehle se kam lambi box, width pe asar nahi */
+  height:calc(var(--rail-w)*.82)}
+ul[data-tsd-source*="HangingRail"]>li svg{height:2rem}
+@media(min-width:480px){ul[data-tsd-source*="HangingRail"]{--rail-w:14rem}}
+@media(min-width:768px){ul[data-tsd-source*="HangingRail"]{--rail-w:17rem;gap:24px}}
+@media(min-width:1280px){ul[data-tsd-source*="HangingRail"]{--rail-w:19rem}}
+
+/* ===== MOBILE (<768px): no hover/3D tilt, no scroll animation; rails auto-slide ===== */
+@keyframes rail-slide-left{from{transform:translate3d(0,0,0)}to{transform:translate3d(calc((var(--rail-w) + var(--rail-gap)) * -10),0,0)}}
+@keyframes rail-slide-right{from{transform:translate3d(calc((var(--rail-w) + var(--rail-gap)) * -10),0,0)}to{transform:translate3d(0,0,0)}}
+@media(max-width:767px){
+  ul[data-tsd-source*="HangingRail"]{--rail-gap:10px;gap:var(--rail-gap);padding-left:0;padding-right:0;animation-duration:45s;animation-timing-function:linear;animation-iteration-count:infinite}
+  ul.rail-left[data-tsd-source*="HangingRail"]{animation-name:rail-slide-left}   /* upar wali line -> left */
+  ul.rail-right[data-tsd-source*="HangingRail"]{animation-name:rail-slide-right} /* neeche wali line -> right */
+  /* product normal: koi hover / tilt / zoom nahi */
+  .rail-item,.rail-item:hover,.rail-item:focus-visible,.rail-item:active{transform:none!important;transition:none!important}
+  .rail-item{cursor:pointer}
+  .rail-swing{animation:none!important;transform:none!important}
+}
